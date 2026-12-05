@@ -85,6 +85,7 @@ The 57-IPO cross-section (`cross_section/`, Section 5):
 | Intervals in Tables 1 and 2 | `paired_intervals.py` (reads `benchmark.py` output) |
 | Section 5.3 | `implied_returns.py` |
 | Section 5.4 | `volume_before_pricing.py`, `volume_tests.py`, `volume_robustness.py`, `quote_age.py` |
+| Volume check over all contract sets, alternative thresholds, timing of trading (Sections 4.3 and 5.4) | `volume_checks.py` |
 | Contract choice at the cut-off (Section 5.2) | `event_choice.py`; `score_realtime.py` and `benchmark_realtime.py` read `ipo_list_realtime.csv`, the IPO list with each company's contract set chosen by volume before the cut-off |
 
 Hand-collected inputs (offer prices, ranges, closes, first-trade times and share counts: `deals.csv`, `ranges.csv`, `shares.csv`, `shares_at_cutoff.csv`) are available from the author. The registered out-of-sample test is AsPredicted #329186.
