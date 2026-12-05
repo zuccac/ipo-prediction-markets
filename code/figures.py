@@ -12,7 +12,7 @@ def ref(ax,y,x0,x1,lab,ls="--",col=GREY,va="bottom"):
 def vline(ax,t,lab,y=None):
     ax.axvline(t,color="#cfcfcf",linewidth=1,zorder=0)
     if lab: ax.text(t,ax.get_ylim()[1] if y is None else y,lab,rotation=90,ha="right",va="top",fontsize=7,color=TXT2)
-# ---------- Figure 1: forecast vs deal terms, both IPOs
+# Figure 1: forecast vs deal terms, both IPOs
 fig,axs=plt.subplots(1,2,figsize=(10,3.8))
 a=S["ant"][UTC("2026-10-15"):UTC("2026-11-19 16:00")]; s=S["spx"][UTC("2026-04-25"):UTC("2026-06-12 15:00")]
 ax=axs[0]; ax.plot(s.index,s.values,color=BLUE,lw=2); ax.set_title("SpaceX"); ax.set_ylabel("Median forecast of first-day market cap ($T)")
@@ -30,7 +30,7 @@ for t,l in [("2026-10-26 13:00","Public S-1"),("2026-11-10 11:29","Range"),("202
 for ax in axs: ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b")); ax.xaxis.set_major_locator(mdates.AutoDateLocator(maxticks=6))
 fig.text(0.01,0.01,"Hourly median of Polymarket's most liquid valuation ladder (SpaceX: 'above $X' strikes; Anthropic: $0.25T brackets). Caps on all shares outstanding.",fontsize=7,color=TXT2)
 fig.tight_layout(rect=(0,0.04,1,1)); fig.savefig(paths.out("fig1_forecast_vs_terms.png"),dpi=200); plt.close()
-# ---------- Figure 2: implied first-day return over the latest deal price, by days to first trade
+# Figure 2: implied first-day return over the latest deal price, by days to first trade
 fig,ax=plt.subplots(figsize=(7.5,3.8))
 LIST={"A":UTC("2026-11-19 16:48"),"S":UTC("2026-06-12 15:46")}
 us=S["spx"][UTC("2026-06-03 21:00"):LIST["S"]]/(135*NS/1000)-1
@@ -45,7 +45,7 @@ ax.axvline(-(LIST["A"]-UTC("2026-11-18 21:53")).total_seconds()/86400,color="#cf
 ax.set_xlim(-9.8,0.1); ax.set_ylim(0,50); ax.set_xlabel("Days before first trade"); ax.set_ylabel("Market-implied first-day return (%)")
 ax.legend(frameon=False,loc="lower left",fontsize=8)
 fig.tight_layout(); fig.savefig(paths.out("fig2_implied_return.png"),dpi=200); plt.close()
-# ---------- Figure 3: Anthropic event window
+# Figure 3: Anthropic event window
 fig,axs=plt.subplots(2,1,figsize=(7.5,5),sharex=True,gridspec_kw={"height_ratios":[1.4,1]})
 t0,t1=UTC("2026-11-08"),UTC("2026-11-19 20:00")
 a=S["ant"][t0:t1]; p=T["Will Anthropic IPO by November 30, 2026?"][t0:t1]
@@ -58,7 +58,7 @@ for t,l,ha,y,va in [("2026-11-09 20:30","Bloomberg: waiting period ends","right"
     axs[0].text(UTC(t),y,l,rotation=90,ha=ha,va=va,fontsize=7,color=TXT2)
 axs[1].xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
 fig.tight_layout(); fig.savefig(paths.out("fig3_anthropic_window.png"),dpi=200); plt.close()
-# ---------- Figure 4: Cerebras
+# Figure 4: Cerebras
 w=hourly_wide(d[d.event=="cerebras-ipo-closing-market-cap"]); t0,t1=UTC("2026-05-07 12:00"),UTC("2026-05-14 16:00")
 vb=[c for c in w.columns if "No IPO" not in c]; P=w[vb].div(w[vb].sum(axis=1),axis=0)["$50B+"][t0:t1]
 fig,ax=plt.subplots(figsize=(7.5,3.2))

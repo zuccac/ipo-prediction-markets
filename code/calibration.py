@@ -2,7 +2,7 @@ import sys, re, numpy as np, pandas as pd
 import paths; from series import load, hourly_wide
 S=load(); T=S["timing"]; d=S["raw"]
 LIST={"anthropic":pd.Timestamp("2026-11-19 16:48",tz="UTC"),"spacex":pd.Timestamp("2026-06-12 15:46",tz="UTC")}
-# ---- timing ladders: Brier and log score by days before min(deadline, listing)
+# timing ladders: Brier and log score by days before min(deadline, listing)
 mm=pd.read_csv(paths.raw("timing_markets_list.csv"))
 mm=mm[mm.event.isin(["anthropic-ipo-by","spacex-ipo-by"])]
 mon={m:i for i,m in enumerate(["January","February","March","April","May","June","July","August","September","October","November","December"],1)}
@@ -28,7 +28,7 @@ for _,r in mm.iterrows():
 R=pd.DataFrame(rel,columns=["company","p","y"]); R["bin"]=pd.cut(R.p,[0,.1,.3,.5,.7,.9,1.0],include_lowest=True)
 relt=R.groupby("bin",observed=True).agg(n=("y","size"),mean_price=("p","mean"),freq_yes=("y","mean")).round(3).reset_index()
 print(relt.to_string(index=False))
-# ---- valuation: ranked probability score and P(winning bracket) by days before first trade
+# valuation: ranked probability score and P(winning bracket) by days before first trade
 def dist_at(ev,cols,t):
     w=hourly_wide(d[d.event==ev]); w=w.loc[:t]
     if not len(w): return None

@@ -1,7 +1,6 @@
 # As benchmark.py, with each IPO's contract set chosen by volume before the cut-off (ipo_list_realtime.csv; Section 5.2).
-"""Exploratory: a probabilistic benchmark built only from information available before each IPO.
-Benchmark at M1: cap ~ shares x range midpoint x exp(r), r drawn from the empirical distribution of
-log(close/midpoint) for IPOs in the sample that listed on an EARLIER date (expanding window, >= MIN prior).
+"""Benchmark at M1: cap ~ shares x range midpoint x exp(r), r from log(close/midpoint) of IPOs that listed earlier
+(at least MIN of them).
 Benchmark at M2: same with offer price and log(close/offer).
 Distribution smoothed with a Gaussian kernel (Silverman bandwidth). Shares: at M1 the count in the last registration
 filing accepted before the cut-off (shares_at_cutoff.csv), at M2 the final post-offering count (shares.csv).

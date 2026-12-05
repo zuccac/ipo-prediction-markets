@@ -1,11 +1,6 @@
 # Sensitivity: benchmark density from all other IPOs (uses later IPOs too, so not a real-time forecast).
-"""Exploratory: a probabilistic benchmark built only from information available before each IPO.
-Benchmark at M1: cap ~ shares x range midpoint x exp(r), r drawn from the empirical distribution of
-log(close/midpoint) for IPOs in the sample that listed on an EARLIER date (expanding window, >= MIN prior).
-Benchmark at M2: same with offer price and log(close/offer).
-Distribution smoothed with a Gaussian kernel (Silverman bandwidth). Shares: at M1 the count in the last registration
-filing accepted before the cut-off (shares_at_cutoff.csv), at M2 the final post-offering count (shares.csv).
-Compared with the market's forecast on the same brackets: RPS (paired), P(realized), and point error of medians."""
+"""Same as benchmark.py, but the density of r = log(close/midpoint) comes from all other IPOs in the sample,
+later ones included (leave one out)."""
 import re, numpy as np, pandas as pd
 from scipy import stats
 exec(open('score.py').read().split('P = pd.read_csv')[0])

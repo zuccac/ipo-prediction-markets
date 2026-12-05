@@ -17,7 +17,7 @@ from deal import SHARES as SH, REAL
 OFFER = {"anthropic": 83.0, "spacex": 135.0}
 RANGE_POS = {"anthropic": "above", "spacex": "within"}   # SpaceX sold at a fixed price, treated as within
 
-# ---------------- Table B1: cell means from Ritter (2026), IPOs-Underpricing.pdf and IPOs-Tech.pdf
+# Table B1: cell means from Ritter (2026), IPOs-Underpricing.pdf and IPOs-Tech.pdf
 # 2020-2025 means are averages of the yearly figures weighted by the number of IPOs in each year.
 BENCH = [("Offer price", 0.0),
          ("Offer + 19.0% (all IPOs 1980-2025)", 0.190),
@@ -41,7 +41,7 @@ for lab, r in BENCH:
     rows.append(dict(forecast=lab, spacex=round(e["spacex"], 1), anthropic=round(e["anthropic"], 1),
                      mae=round((abs(e["spacex"]) + abs(e["anthropic"])) / 2, 1)))
 
-# ---------------- main bracket sets (as in a1_forecast_vs_offer.py)
+# main bracket sets (as in a1_forecast_vs_offer.py)
 EDGES = {"anthropic": [0, .6, .9, 1.2, 1.5, 1.8, 2.4], "spacex": [0, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.5]}
 WIN = {"anthropic": "br_1.2-1.5T", "spacex": "br_2.0-2.5T"}
 
@@ -60,7 +60,7 @@ for co in ("anthropic", "spacex"):
     cols = [c for c in h.columns if c.startswith("br_")]
     BR[co] = (h[cols].apply(lambda x: bracket_median_row(x.values.astype(float), EDGES[co]), axis=1), h[WIN[co]])
 
-# ---------------- finest strikes: "above $X" ladders, survival made monotone, linear between strikes
+# finest strikes: "above $X" ladders, survival made monotone, linear between strikes
 S = load()
 raw = S["raw"]
 FINE, SURV = {}, {}
@@ -111,7 +111,7 @@ for lab, sp, an in (("Polymarket, hour before pricing", ev["spacex_brackets"], e
     rows.append(dict(forecast=lab, spacex=sp, anthropic=an, mae=round((abs(sp) + abs(an)) / 2, 1)))
 T1b = pd.DataFrame(rows)
 
-# ---------------- Table 4: implied first-day return over the latest public deal price (most liquid ladders)
+# Table 4: implied first-day return over the latest public deal price (most liquid ladders)
 NA, NS = SH["anthropic"], SH["spacex"]
 ant, spx = S["ant"], S["spx"]
 D = [("Evening of the terms or range filing", "2026-06-03 21:00", "2026-11-10 12:00", 78),
@@ -132,7 +132,7 @@ d_rows.append(dict(moment="Realized", spacex_pct=round((REAL["spacex"] / (135 * 
                    anthropic_pct=round((REAL["anthropic"] / (83 * SH["anthropic"] / 1000) - 1) * 100, 1)))
 T1d = pd.DataFrame(d_rows)
 
-# ---------------- Table B6: returns after the first-day close
+# Table B6: returns after the first-day close
 # Closes on the listing day and on trading days 1, 5, 20 and 60 after it (4 for Anthropic), typed into deal.py
 # from Yahoo Finance history pages (Nasdaq Composite, CBRS, SPCX) and Nasdaq official closing prices (ANT).
 import io

@@ -76,7 +76,7 @@ def field(d, name):
     if d.get(name + "_dollars") is not None: return num(d[name + "_dollars"])
     v = num(d.get(name)); return None if v is None else v / 100
 
-# ---------- 1. find series and events per company
+# 1. find series and events per company
 log(f"Kalshi collector, {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC, companies: {companies}")
 all_series = (get("/series") or {}).get("series", []) or []
 log(f"series listed: {len(all_series)}")
@@ -100,7 +100,7 @@ for c in companies:
     log(f"{c}: {len(found[c]['series'])} series {sorted(found[c]['series'])}")
     log(f"{c}: {len(found[c]['events'])} events from the events scan")
 
-# ---------- 2. markets of each series (all statuses), plus markets of matched events
+# 2. markets of each series (all statuses), plus markets of matched events
 rows = []
 for c in companies:
     seen = set()
@@ -135,7 +135,7 @@ for c in companies:
     for _, r in idx[idx.company == c].iterrows():
         log(f"  {c} | {r.ticker} | {r.title} | {r.yes_sub_title} | {r.status} | result={r.result} | vol={r.volume}")
 
-# ---------- 3. hourly candlesticks per market
+# 3. hourly candlesticks per market
 def candles(series_ticker, ticker, t0, t1):
     out, a = [], t0
     while a < t1:
