@@ -65,6 +65,10 @@ These scripts read and write in the folder they are run from.
 | Section 5.4 | `volume_before_pricing.py`, `volume_tests.py`, `volume_robustness.py`, `quote_age.py`, `volume_checks.py` |
 | Contract set chosen at the cut-off (5.2) | `event_choice.py`, `score_realtime.py`, `benchmark_realtime.py` |
 
-The hand-collected inputs (`deals.csv`, `ranges.csv`, `shares.csv`, `shares_at_cutoff.csv`) are available on request. The out-of-sample test is registered as AsPredicted #329186.
+The hand-collected inputs (`deals.csv`, `ranges.csv`, `shares.csv`, `shares_at_cutoff.csv`) are available on request.
+
+## preregistered/
+
+The out-of-sample test is registered as AsPredicted #329186 (<https://aspredicted.org/8zt6cy.pdf>, 3 December 2026). The registration says the scoring code was frozen and its checksums would be published. The six scripts in `preregistered/` are those files exactly as they were on that date, under their working names, with their SHA-256 checksums in `SHA256SUMS` (check with `sha256sum -c SHA256SUMS`). Their counterparts in `cross_section/` are `score.py`, `check_brackets.py`, `volume_before_pricing.py`, `volume_tests.py`, `benchmark.py` and `implied_returns.py`. Five of them differ from the frozen files only in file names and comments. `benchmark.py` was changed after registration: on the day before listing it now uses the share count from the last filing before the cut-off instead of the final count (Section 5.2). The benchmark is not part of the registered tests.
 
 MIT licence. If you use the code, please cite the paper.
