@@ -1,0 +1,14 @@
+# data and results are not part of the repository
+data/
+data_pack/
+perps/
+trades_compact/
+results/
+*.csv
+*.csv.gz
+*.zip
+*.xlsx
+*.json.gz
+*.log
+__pycache__/
+*.pyc
