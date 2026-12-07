@@ -28,7 +28,7 @@ moments={"anthropic":[
   ("Before Bloomberg 'waiting period ends' (9 Nov 20:30)","2026-11-09 20:29"),
   ("Before range filing (10 Nov 11:29)","2026-11-10 11:28"),
   ("After range $70-78 (10 Nov 18:00)","2026-11-10 18:00"),
-  ("Eve of pricing, before CNBC report (18 Nov 21:53)","2026-11-18 21:52"),
+  ("Eve of pricing, before Bloomberg report (18 Nov 21:09)","2026-11-18 21:08"),
   ("After pricing at $83, before first trade (19 Nov 16:48)","2026-11-19 16:47")],
  "spacex":[
   ("Public S-1 filed (20 May 20:40), before","2026-05-20 20:39"),

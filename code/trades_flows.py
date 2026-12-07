@@ -7,7 +7,7 @@ res=pd.concat([pd.read_csv(C+"valuation_markets_list.csv")[["condition_id","reso
 R=dict(zip(res.condition_id,res.resolved_yes))
 EV={"anthropic":[("2026-06-01 16:00","Confidential S-1 announced","T"),("2026-10-26 13:00","Public S-1","T"),
      ("2026-11-09 20:30","Bloomberg: waiting period ends","T"),("2026-11-10 01:22","Reuters: range leak","V"),
-     ("2026-11-10 11:29","S-1/A: range $70-78","V"),("2026-11-18 21:53","Priced at $83","V"),("2026-11-19 16:48","First trade","V")],
+     ("2026-11-10 11:29","S-1/A: range $70-78","V"),("2026-11-18 21:09","Priced at $83","V"),("2026-11-19 16:48","First trade","V")],
     "spacex":[("2026-05-15 18:38","Reuters: 12 June listing target","T"),("2026-05-20 20:40","Public S-1","T"),
      ("2026-06-03 20:31","S-1/A with $135 terms","V"),("2026-06-04 22:00","S&P: no fast index entry","V"),
      ("2026-06-11 19:03","Priced at $135","V"),("2026-06-12 15:46","First trade","V")]}

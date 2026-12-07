@@ -1,4 +1,4 @@
-"""Check for Appendix A.4: Anthropic's pricing dated at 21:26 UTC instead of 21:53 UTC. Otherwise identical to
+"""Check for Appendix A.4: Anthropic's pricing dated at 21:53 UTC (CNBC) instead of 21:09 UTC (Bloomberg). Otherwise identical to
 event_study.py; the results are identical."""
 import sys, numpy as np, pandas as pd
 import paths; from series import load
@@ -16,7 +16,7 @@ EV={"A":[("2026-06-01 16:00","Confidential S-1 announced","news",0),("2026-10-14
          ("2026-10-26 13:00","Public S-1","filing",0),("2026-11-02 14:24","S-1/A with Q3 financials","filing",0),
          ("2026-11-09 20:30","Bloomberg: waiting period ends","news",1),("2026-11-10 01:22","Reuters: range leak","news",0),
          ("2026-11-10 11:29","S-1/A: range $70-78","filing",0),("2026-11-17 11:26","S-1/A no. 3","filing",0),
-         ("2026-11-18 21:26","Priced at $83","news",0),("2026-11-19 16:48","First trade","market",0)],
+         ("2026-11-18 21:53","Priced at $83","news",0),("2026-11-19 16:48","First trade","market",0)],
     "S":[("2026-04-01 15:21","Confidential S-1 reported","news",0),("2026-05-15 18:38","Reuters: 12 June listing target","news",1),
          ("2026-05-20 20:40","Public S-1","filing",0),("2026-06-03 20:31","S-1/A with $135 terms","filing",0),
          ("2026-06-04 13:20","Roadshow video","news",0),("2026-06-04 22:00","S&P: no fast index entry","news",0),
@@ -69,7 +69,7 @@ R=pd.DataFrame(rows)
 for h,g in R.groupby("horizon"):
     c=g[~g.exploratory]
     R.loc[c.index,"p_holm"]=holm(c.p_matched).round(3); R.loc[c.index,"p_bh"]=bh(c.p_matched).round(3)
-R.to_csv(paths.out("check_pricing_2126.csv"),index=False)
+R.to_csv(paths.out("check_pricing_2153.csv"),index=False)
 pd.set_option("display.width",250,"display.max_rows",300,"display.max_columns",30)
 for h,g in R.groupby("horizon",sort=False):
     print(f"\n=== {h}: {len(g)} tests, confirmatory {int((~g.exploratory).sum())}")

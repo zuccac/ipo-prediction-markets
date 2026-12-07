@@ -36,7 +36,7 @@ for _, r in m.iterrows():
     print(f"{r.company:9s} {r.moment[:50]:50s} sum {last.sum():.3f}  No-IPO {no:.3f}")
 print(f"range, including No-IPO: {min(sums):.2f}-{max(sums):.2f}")
 
-print("\n== Offer-price market, 18 Nov 21:00 UTC (pricing reported 21:53)")
+print("\n== Offer-price market, 18 Nov 21:00 UTC (pricing first reported 21:09)")
 x = P[(P.event == "what-will-anthropics-ipo-price-per-share-be") & (P.time_utc == "2026-11-18 21:00")].set_index("label").price_yes
 print(f"$82.01 to $86: raw {x['$82.01 to $86']:.3f}, normalized {x['$82.01 to $86'] / x.sum():.3f}")
 

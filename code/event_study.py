@@ -1,6 +1,6 @@
 """Hourly event study (Table C1 and Appendix C.3).
 Event times (Appendix A.4): filings at their EDGAR acceptance time; news at the time on the publisher's website
-(Reuters range report 01:22 UTC on 10 November; Anthropic's pricing as reported by CNBC at 21:53 UTC on 18 November;
+(Reuters range report 01:22 UTC on 10 November; Anthropic's pricing as first reported by Bloomberg at 21:09 UTC on 18 November;
 Bloomberg, 9 November, 20:30 UTC, the updated version), except the Reuters SpaceX report of 15 May, which is dated by
 the first trade of the price move (18:38 UTC; Reuters gives 18:45).
 Valuation: log median of the most liquid ladders (Anthropic higher-strike brackets, SpaceX 'above $X' ladder);
@@ -25,7 +25,7 @@ EV={"A":[("2026-06-01 16:00","Confidential S-1 announced","news",0),("2026-10-14
          ("2026-10-26 13:00","Public S-1","filing",0),("2026-11-02 14:24","S-1/A with Q3 financials","filing",0),
          ("2026-11-09 20:30","Bloomberg: waiting period ends","news",1),("2026-11-10 01:22","Reuters: range leak","news",0),
          ("2026-11-10 11:29","S-1/A: range $70-78","filing",0),("2026-11-17 11:26","S-1/A no. 3","filing",0),
-         ("2026-11-18 21:53","Priced at $83","news",0),("2026-11-19 16:48","First trade","market",0)],
+         ("2026-11-18 21:09","Priced at $83","news",0),("2026-11-19 16:48","First trade","market",0)],
     "S":[("2026-04-01 15:21","Confidential S-1 reported","news",0),("2026-05-15 18:38","Reuters: 12 June listing target","news",1),
          ("2026-05-20 20:40","Public S-1","filing",0),("2026-06-03 20:31","S-1/A with $135 terms","filing",0),
          ("2026-06-04 13:20","Roadshow video","news",0),("2026-06-04 22:00","S&P: no fast index entry","news",0),

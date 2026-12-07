@@ -37,7 +37,7 @@ Which script gives what:
 | Appendix B.4 (Cerebras) | `cerebras_analysis.py`, `text_numbers.py` |
 | Table C1, Appendix C.3 | `event_study.py`, `event_study_primary.py` |
 | Bloomberg story at 14:20 UTC (C.2) | `check_bloomberg_1420.py` |
-| Anthropic pricing at 21:26 UTC (A.4) | `check_pricing_2126.py` |
+| Anthropic pricing at 21:53 UTC, CNBC (A.4) | `check_pricing_2153.py` |
 | Figures | `figures.py` |
 | Appendix D, Table D1 | `trades_concentration.py`, `trades_flows.py`, `skill_alt.py` |
 | Appendix E | `kalshi_vs_polymarket.py` (add `--trades` for last-trade prices), `cerebras_spillover_pm.py` |

@@ -39,7 +39,7 @@ EV={"A":[("2026-06-01 16:00","Confidential S-1 announced","news"),("2026-10-14 2
          ("2026-10-26 13:00","Public S-1","filing"),("2026-11-02 14:24","S-1/A with Q3 financials","filing"),
          ("2026-11-09 20:30","Bloomberg: waiting period ends","news"),("2026-11-10 01:22","Reuters: retracted $70-80 range","news"),
          ("2026-11-10 11:29","S-1/A: range $70-78","filing"),("2026-11-17 11:26","S-1/A no. 3","filing"),
-         ("2026-11-18 21:53","Priced at $83 (CNBC)","news"),("2026-11-19 16:48","First trade","market")],
+         ("2026-11-18 21:09","Priced at $83 (Bloomberg)","news"),("2026-11-19 16:48","First trade","market")],
     "S":[("2026-04-01 15:21","Confidential S-1 reported","news"),("2026-05-20 20:40","Public S-1","filing"),
          ("2026-06-03 20:31","S-1/A with $135 terms","filing"),("2026-06-04 13:20","Roadshow video","news"),
          ("2026-06-04 22:00","S&P: no fast entry","news"),("2026-06-11 19:03","Priced at $135","filing"),("2026-06-12 15:46","First trade","market")]}
