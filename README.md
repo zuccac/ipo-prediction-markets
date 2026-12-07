@@ -63,6 +63,7 @@ These scripts read and write in the folder they are run from.
 | Intervals in Tables 1–2 | `paired_intervals.py` |
 | Section 5.3 | `implied_returns.py` |
 | Section 5.4 | `volume_before_pricing.py`, `volume_tests.py`, `volume_robustness.py`, `quote_age.py`, `volume_checks.py` |
+| Combined forecasts (Appendix G.3) | `combined_forecast.py` |
 | Contract set chosen at the cut-off (5.2) | `event_choice.py`, `score_realtime.py`, `benchmark_realtime.py` |
 
 The hand-collected inputs (`deals.csv`, `ranges.csv`, `shares.csv`, `shares_at_cutoff.csv`) are available on request.
