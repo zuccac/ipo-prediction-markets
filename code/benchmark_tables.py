@@ -17,7 +17,7 @@ from deal import SHARES as SH, REAL
 OFFER = {"anthropic": 83.0, "spacex": 135.0}
 RANGE_POS = {"anthropic": "above", "spacex": "within"}   # SpaceX sold at a fixed price, treated as within
 
-# Table B1: cell means from Ritter (2026), IPOs-Underpricing.pdf and IPOs-Tech.pdf
+# Table B1: cell means from Ritter (2026), IPOs-Underpricing.pdf, version of 4 December 2026 (Tables 1, 2, 4h and 7)
 # 2020-2025 means are averages of the yearly figures weighted by the number of IPOs in each year.
 BENCH = [("Offer price", 0.0),
          ("Offer + 19.0% (all IPOs 1980-2025)", 0.190),
@@ -25,7 +25,7 @@ BENCH = [("Offer price", 0.0),
          ("Offer + 7.0% (proceeds-weighted, 1980-2025)", 0.070),
          ("Offer + 31.6% (all IPOs 2020-2025)", 0.316),
          ("Offer + 51% above range, + 21% within (2020-2025)", None),
-         ("Offer + 37.4% (tech IPOs 2020-2025)", 0.374)]
+         ("Offer + 37.3% (tech IPOs 2020-2025)", 0.373)]
 
 
 def err(cap, co):

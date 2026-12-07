@@ -61,5 +61,5 @@ for name,h in (("hour before pricing",(2,)),("last hour before first trade",(5,)
 pc,_=perp("perps_candles_xyz_CBRS.csv")
 for t in ("2026-05-13 20:00","2026-05-14 16:00"):
     v=pc.loc[:pd.Timestamp(t,tz="UTC")].iloc[-1]; print("Cerebras perp", t, f"{v:.2f} ({100*(v/311.07-1):+.1f}% vs the $311.07 close)")
-print("xyz:ANT first candle", da.index.min(), "volume $m to first trade:", round((da.volume*da.close)[da.index<FIRST['A']].sum()/1e6,1))
-print("xyz:SPCX volume $m to first trade:", round((ds.volume*ds.close)[ds.index<FIRST['S']].sum()/1e6,1))
+print("xyz:ANT first candle", da.index.min(), "volume $m to first trade:", round((da.volume*da.close)[da.index<FIRST['A'].floor('h')].sum()/1e6,1))  # hours ending before the hour of the first trade
+print("xyz:SPCX volume $m to first trade:", round((ds.volume*ds.close)[ds.index<FIRST['S'].floor('h')].sum()/1e6,1))
