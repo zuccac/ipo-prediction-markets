@@ -4,7 +4,7 @@ edgar_shares.py: share counts from the last registration filing before the day-b
 For each IPO in edgar_input.csv this script
   1. finds the company's CIK (from the CSV, else SEC's ticker list),
   2. lists its filings from data.sec.gov,
-  3. picks the last S-1/F-1/S-11 or amendment accepted before the cut-off (4 p.m. New York, day before listing)
+  3. picks the last S-1/F-1/S-11, amendment or post-effective amendment (POS AM) accepted before the cut-off (4 p.m. New York, day before listing)
      and the final prospectus (424B4, else 424B1/424B3) around the listing date,
   4. downloads both documents into edgar_docs/ and pulls out every "outstanding after this offering" figure,
      the offered shares and the price range, with a short text snippet around each figure.
@@ -27,7 +27,7 @@ OUT = "edgar_shares.csv"
 LOG = "edgar_shares_log.txt"
 TXT = "edgar_text"
 DOCS = "edgar_docs"
-REG_FORMS = {"S-1", "S-1/A", "F-1", "F-1/A", "S-11", "S-11/A"}
+REG_FORMS = {"S-1", "S-1/A", "F-1", "F-1/A", "S-11", "S-11/A", "POS AM"}  # POS AM: AGI cut its terms in one on the cut-off day
 FINAL_FORMS = ["424B4", "424B1", "424B3"]
 PAUSE = 0.25
 

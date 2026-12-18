@@ -44,7 +44,7 @@ def p_ant(ts):
     return r["$1.25–$1.5T"] / r[val].sum(), r.sum()
 sl = hourly_wide(raw[raw.event == "spacex-ipo-closing-market-cap-above"])
 k_s = [float(re.findall(r"[\d.]+", c)[0]) for c in sl.columns]
-def p_spx(ts, lo=2.0, hi=2.5):
+def p_spx(ts, lo=2.0, hi=2.2):  # the ladder's own bracket holding the $2.105T close (strikes $0.2T apart)
     r = sl.loc[:U(ts)].iloc[-1]
     sv = pd.Series(r.values, index=k_s).dropna().sort_index()
     sv = pd.Series(np.minimum.accumulate(sv.values), index=sv.index)
