@@ -5,7 +5,8 @@
 #     and the spread of implied against realized returns;
 #  3. volume before pricing against the market's absolute error and against its error relative to the offer,
 #     with Figure 3;
-#  4. the sample attrition from 57 IPOs to the scored forecasts.
+#  4. the sample attrition from 57 IPOs to the scored forecasts;
+#  5. absolute log errors (Table G4) and 6. volume against the offer's own error (added in v3.12).
 # Reads scores.csv, deals.csv, ranges.csv, benchmark.csv, benchmark_realtime.csv and volume_before_pricing.csv
 # in the folder it is run from. Shares cancel: every point forecast is scored against the same share count.
 import pandas as pd, numpy as np
@@ -87,3 +88,20 @@ for mo in ["M1", "M2"]:
           f"clean with median {int((ok.clean & ok.err_mkt.notna()).sum())} | clean with median, not seen {int((ok.clean & ok.err_mkt.notna() & ~ok.seen_before).sum())} | "
           f"benchmark (8+ earlier IPOs) {int(((b.moment==mo)).sum())}, clean {int(((b.moment==mo)&b.clean).sum())}, clean not seen {int(((b.moment==mo)&b.clean&~b.seen).sum())} | "
           f"read counts clean {int(((bt.moment==mo)&bt.clean).sum())}, clean not seen {int(((bt.moment==mo)&bt.clean&~bt.seen).sum())}")
+
+print("\n5. Absolute log errors |log(forecast / first-day value)|, in log points x 100 (the median is the optimal point forecast under this loss)")
+for mo, lab in [("M1", "Day before"), ("M2", "First trade")]:
+    z = s[(s.moment == mo) & s.err_mkt.notna()].copy()
+    le = lambda e: np.abs(np.log1p(e))
+    for sub, q in [("Clean", z[z.clean == True]), ("Clean, without ten seen", z[(z.clean == True) & (~z.seen_before)]), ("All", z)]:
+        cols = [("offer", "offer"), ("mid19", "midpoint + 19.0%")] if mo == "M1" else [("offer", "offer"), ("off19", "offer + 19.0%")]
+        for cc, name in cols:
+            eb = q.err_offer if cc == "offer" else q["err_" + cc]
+            g = le(q.err_mkt) - le(eb); m, lo, hi = ci(g)
+            print(f"{lab:11s} {sub:24s} vs {name:17s} n={len(q):2d} market {100*le(q.err_mkt).mean():5.1f} bench {100*le(eb).mean():5.1f} "
+                  f"diff {100*m:+6.1f} [{100*lo:+6.1f}, {100*hi:+6.1f}] market closer {int((le(q.err_mkt) < le(eb)).sum())}/{len(q)}")
+
+print("\n6. Volume before pricing and the offer's own error, clean day-before forecasts")
+for sub, q in [("Clean", c), ("Clean, without ten seen", c[~c.seen_before])]:
+    rho, p = stats.spearmanr(q.face_pre, q.err_offer.abs())
+    print(f"{sub:24s} n={len(q):2d} Spearman(volume, |offer|) {rho:+.2f} p={p:.3f}")
