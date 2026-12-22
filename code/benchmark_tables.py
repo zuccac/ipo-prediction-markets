@@ -133,14 +133,14 @@ d_rows.append(dict(moment="Realized", spacex_pct=round((REAL["spacex"] / (135 * 
 T1d = pd.DataFrame(d_rows)
 
 # Table B6: returns after the first-day close
-# Closes on the listing day and on trading days 1, 5, 20 and 60 after it (4 for Anthropic), typed into deal.py
+# Closes on the listing day and on trading days 1, 5, 20 and 60 after it (Anthropic: to day 20), typed into deal.py
 # from Yahoo Finance history pages (Nasdaq Composite, CBRS, SPCX) and Nasdaq official closing prices (ANT).
 import io
 from deal import PUBLIC_CLOSE_CSV
 P = pd.read_csv(io.StringIO(PUBLIC_CLOSE_CSV), parse_dates=["date"]).set_index("date")
 DAYS = {"CBRS": {0: "2026-05-14", 1: "2026-05-15", 5: "2026-05-21", 20: "2026-06-12", 60: "2026-08-11"},
         "SPCX": {0: "2026-06-12", 1: "2026-06-15", 5: "2026-06-22", 20: "2026-07-14", 60: "2026-09-09"},
-        "ANT": {0: "2026-11-19", 1: "2026-11-20", 4: "2026-11-25"}}
+        "ANT": {0: "2026-11-19", 1: "2026-11-20", 5: "2026-11-27", 20: "2026-12-18"}}
 r4 = []
 for k in (1, 5, 20, 60):
     r = dict(trading_days=k)

@@ -14,7 +14,7 @@ SHARES_OPT = {"anthropic": SHARES["anthropic"] + 0.147, "spacex": SHARES["spacex
 CLOSE = {"anthropic": 97.17, "spacex": 160.95, "cerebras": 311.07}
 REAL = {k: SHARES[k] * CLOSE[k] / 1000 for k in SHARES}           # $T
 
-# Daily closes used in Table B6 (listing day, trading days 1, 5, 20 and 60 after it, and 25 November 2026).
+# Daily closes used in Table B6 (listing day, trading days 1, 5, 20 and 60 after it, and 25 November 2026; Anthropic to 18 December 2026).
 # Nasdaq Composite (CCMP), CBRS and SPCX: Yahoo Finance history pages; ANT: Nasdaq official closing prices
 # (https://www.nasdaq.com/market-activity/stocks/ant/historical-nocp, read 29 November 2026).
 # Nasdaq's quote page uses the same ANT share count: market cap $1,214,620,732,319 / $91.88 (27 Nov) = 13,219,642,276.
@@ -31,4 +31,6 @@ PUBLIC_CLOSE_CSV = """date,CCMP,CBRS,SPCX,ANT
 2026-11-19,23879.20,,,97.17
 2026-11-20,22617.73,,,88.91
 2026-11-25,23585.80,89.68,127.44,82.79
+2026-11-27,24129.50,,,91.88
+2026-12-18,24888.18,,,155.07
 """
